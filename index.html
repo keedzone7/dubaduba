@@ -257,8 +257,8 @@ async function downloadStatementPdf(){if(statementBusy)return;statementBusy=true
 // Replace these two placeholders with the public values from your Supabase project.
 // NEVER put a secret key, service_role key, database password, or account password here.
 const CLOUD_CONFIG = {
-  url: 'YOUR_SUPABASE_URL',
-  key: 'YOUR_SUPABASE_PUBLISHABLE_KEY'
+  url: 'https://zhnxfzaqnditfavewccm.supabase.co',
+  key: 'sb_publishable_feq8PIQQJHJ8qvyjXZogzQ_lJezS8Kn'
 };
 const TABLE='duospend_accounts';
 let client=null, cloudUser=null, cloudRev=0, cloudUpdatedAt=null, cloudBusy=false, pendingChange=null,
