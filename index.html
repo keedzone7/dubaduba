@@ -16,18 +16,49 @@
 @page{size:A4;margin:13mm}
 @media print{body.statement-print{background:white;color:#172735;font-size:10pt}.statement-print .sidebar,.statement-print .topbar,.statement-print .page-heading,.statement-print .statement-controls,.statement-print .footer,.statement-print .toast,.statement-print #storageBanner{display:none!important}.statement-print .main{margin:0;width:100%}.statement-print .content{padding:0;max-width:none}.statement-paper{border:0;border-radius:0;box-shadow:none;padding:0}.statement-head{padding-bottom:10px;margin-bottom:10px}.report-brand{margin-bottom:8px}.statement-head h2{font-size:21pt}.statement-head p{font-size:11pt}.statement-period{font-size:10pt}.statement-hero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0;break-inside:avoid}.statement-stat{padding:10px;gap:6px;border-radius:6px;background:#f4f6f7!important}.statement-stat strong{font-size:12pt}.statement-stat span,.statement-stat small{font-size:8pt}.statement-stat:last-child{color:#172735!important;background:#e9f2ee!important;border-color:#b8d8c9}.statement-stat:last-child span,.statement-stat:last-child small{color:#637580!important}.statement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;break-inside:avoid}.statement-block{padding:12px;border-radius:7px;break-inside:avoid}.statement-block h3,.statement-history h3{font-size:11pt;margin-bottom:7px}.statement-block .stat-line{font-size:9pt;padding:6px 0}.statement-history{margin-top:14px}.statement-history .panel-head{break-after:avoid}.statement-history .panel-head p,.statement-foot{font-size:8pt}.statement-table{min-width:0!important;width:100%;font-size:9pt;table-layout:fixed;white-space:normal}.statement-table th,.statement-table td{font-size:8pt;padding:6px 4px;overflow-wrap:anywhere;white-space:normal!important}.statement-table td:nth-child(2){width:25%;max-width:none}.statement-table td:first-child{min-width:0}.statement-table td small{font-size:7.5pt}.statement-table .type-chip{font-size:7.5pt;padding:0;white-space:normal;background:none}.statement-table .amount-column{font-size:8pt}.statement-table thead{display:table-header-group}.statement-table tr{break-inside:avoid}.statement-table tbody tr:last-child{break-before:avoid}.statement-history .table-scroll{overflow:visible}.statement-table .statement-opening,.statement-table .statement-closing{background:#f1f5f6!important}.statement-foot{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 
-[hidden]{display:none!important}
+/* Online sign-in and reliable sync */
+#app[hidden],#authGate[hidden],#authForm[hidden],#authSetup[hidden],#authRetry[hidden],#authError[hidden]{display:none!important}
+.auth-screen{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#eef3f3}
+.auth-card{width:min(100%,470px);background:#fff;padding:36px;border:1px solid #dce5e6;border-radius:20px;box-shadow:0 18px 70px #173d3814}
+.auth-brand{display:flex;gap:12px;align-items:center;margin-bottom:32px}
+.auth-brand .brand-mark{flex:none;background:#168a72;color:white}.auth-brand strong{display:block;font-size:22px;letter-spacing:-.6px}.auth-brand small{display:block;color:#647781;font-size:13px;margin-top:2px}
+.auth-card h1{font-size:30px;line-height:1.12;letter-spacing:-.9px;color:#182d39;margin:0 0 12px}.auth-card>p{font-size:15px;line-height:1.6;color:#586f79;margin:0 0 24px}
+.auth-card .form{gap:16px}.auth-card #authForm .button,.auth-card #authRetry{width:100%;justify-content:center;margin-top:6px}
+.auth-card .error{background:#fff0f2;color:#952b3f;border-radius:9px;padding:10px 12px;margin:16px 0 0}
+.auth-footer{padding-top:23px;margin-top:26px;border-top:1px solid #e1e8eb;display:flex;justify-content:space-between;gap:16px;color:#62747d;font-size:12px}
+.setup-steps{background:#f2f6f6;border:1px solid #dce6e6;border-radius:12px;padding:15px;font-size:14px;color:#263d45;line-height:1.6;margin-bottom:16px}.setup-steps ol{padding-left:20px;margin:8px 0}.setup-steps li+li{margin-top:6px}.setup-steps p{margin:10px 0 0;font-size:13px}
+#storageStatus[data-state="ok"]{color:#86ddc6}#storageStatus[data-state="busy"]{color:#bde7f4}#storageStatus[data-state="warning"]{color:#ffbd91}
+#cloudAccount{overflow-wrap:anywhere;font-size:12px}.sidebar-cloud-actions{display:flex;gap:8px;margin-top:8px}.sidebar-cloud-actions .nav-btn{justify-content:center;font-size:12px;padding:8px;border:1px solid #3d5660;flex:1}
+.cloud-banner-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cloud-banner-actions .button{font-size:13px}
+.cloud-settings{margin-bottom:18px}.cloud-account-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}.cloud-pill{background:#e1f3ec;color:#15735e;padding:5px 10px;border-radius:30px;font-size:12px;font-weight:700}.legacy-notice{background:#f5f8f8;border:1px solid #dce6e6;padding:14px;border-radius:10px;margin-top:18px}.legacy-notice p{margin:8px 0 12px}
+@media(max-width:520px){.auth-card{padding:25px}.auth-screen{padding:16px}.auth-card h1{font-size:26px}.auth-footer{flex-direction:column;gap:4px}}
+@media print{#authGate{display:none!important}}
 </style>
 </head>
 <body>
-<div id="app" class="app">
+<section class="auth-screen" id="authGate" aria-label="Online account">
+ <div class="auth-card">
+  <div class="auth-brand"><span class="brand-mark"><b>DS</b></span><div><strong>DuoSpend</strong><small>Personal money tracker</small></div></div>
+  <h1 id="authTitle">Connecting</h1><p id="authDetail">Checking your online account…</p>
+  <form id="authForm" class="form" hidden>
+   <label>Email<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+   <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+   <button class="button primary" type="submit">Sign in</button>
+  </form>
+  <div id="authSetup" hidden><div class="setup-steps"><strong>One-time configuration</strong><ol><li>Create a Supabase project and run the provided SQL setup file.</li><li>Add your account in Authentication → Users.</li><li>Edit the two CLOUD_CONFIG values in this HTML and replace the file on GitHub.</li></ol><p>Use only the public publishable key. Never add secret credentials to this file.</p></div><a class="button secondary" href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Open Supabase dashboard</a></div>
+  <button id="authRetry" class="button primary" type="button" hidden>Retry connection</button>
+  <p id="authError" class="error" role="alert" hidden></p>
+  <div class="auth-footer"><span>Two separate wallets</span><span>Private online account</span></div>
+ </div>
+</section>
+<div id="app" class="app" hidden>
   <button id="navOverlay" class="nav-overlay" aria-label="Close navigation" hidden></button>
   <aside id="sidebar" class="sidebar">
     <div class="brand"><span class="brand-mark"><b>DS</b></span><div><strong>DuoSpend</strong><small>Personal money tracker</small></div></div>
     <div class="side-label">Your wallets</div><div id="walletList" class="profile-list"></div>
     <div class="side-label main-label">Workspace</div>
     <nav id="navigation" aria-label="Main navigation"></nav>
-    <div class="sidebar-bottom"><div class="privacy"><span class="nav-glyph">◇</span><div><strong>Stored on this device</strong><small>Export a backup to keep your records safe.</small></div></div><span id="storageStatus" class="storage-status"></span></div>
+    <div class="sidebar-bottom"><div class="privacy"><span class="nav-glyph">◇</span><div><strong>Online account</strong><small id="cloudAccount"></small></div></div><span id="storageStatus" class="storage-status"></span><div class="sidebar-cloud-actions"><button class="nav-btn" data-action="cloudSync">Sync now</button><button class="nav-btn" data-action="cloudSignout">Sign out</button></div></div>
   </aside>
   <main class="main"><header class="topbar"><div class="top-left"><button class="icon-btn menu-btn" id="openMenu" aria-label="Open navigation">☰</button><div class="breadcrumb"><span id="breadcrumbProfile"></span><span class="slash">/</span><strong id="breadcrumbTab">Overview</strong></div></div><div class="top-right"><div class="currency-tag"><span class="nepal-flag">🇳🇵</span> NPR</div><span class="top-avatar avatar me" id="headerAvatar" aria-hidden="true">M</span></div></header>
   <div class="content"><div id="storageBanner" class="banner" role="status" hidden></div><section id="pageHeading" class="page-heading"></section><div id="view"></div><footer class="footer"><span>Calendar: 2083–2084 BS</span><span>Nepali rupees (NPR) · <button class="text-btn" data-action="nav" data-tab="settings">Backup & settings</button></span></footer></div></main>
@@ -83,12 +114,10 @@ function summaryOf(data,profile,month){const period=BY_MONTH[month],wallet=data.
  return {rows,monthly,lifetime,cash,saved,totalMoney:cash+saved,openingCash,net,netSaved,plan,daily,expenseCats,incomeCats,salary:incomeCats[0].amount,extra:monthly.income-incomeCats[0].amount,needs:rows.filter(e=>e.type==='expense'&&e.priority==='Need').reduce((a,e)=>a+e.amount,0),wants:rows.filter(e=>e.type==='expense'&&e.priority==='Want').reduce((a,e)=>a+e.amount,0)};
 }
 function makeId(){if(globalThis.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();return 'tx-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);}
-let storageError='',data=createEmpty();
-try{const raw=localStorage.getItem(STORAGE);if(raw)data=validateData(JSON.parse(raw));}catch(e){storageError='Could not read the saved data. Existing browser data may be unavailable or invalid. Export backups before making changes.';}
+let data=createEmpty();
 let profile='me',month=todayBS().key,tab='overview',filters={search:'',type:'all',day:'all'},menuOpen=false;
 const $=id=>document.getElementById(id);let toastTimer;
 function toast(message,error=false){const t=$('toast');t.textContent=message;t.classList.toggle('error-toast',error);t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.hidden=true},4500);}
-function persist(next,message){try{localStorage.setItem(STORAGE,JSON.stringify(next));data=next;storageError='';toast(message);}catch(e){data=next;storageError='Browser storage is unavailable or full. Changes exist only in this open tab. Export a backup before closing.';toast('Changed in memory. Export a backup now.',true);}render();}
 function currentPlan(){return data.budgets[profile][month]||{limit:null,target:null,categories:{}}}
 const moneyOrDash=v=>v===null?'—':money(v);
 function monthOptions(selected){return [2083,2084].map(y=>`<optgroup label="${y} BS">${PERIODS.filter(m=>m.year===y).map(m=>`<option value="${m.key}" ${selected===m.key?'selected':''}>${m.name} ${m.year}</option>`).join('')}</optgroup>`).join('')}
@@ -119,9 +148,9 @@ function budgetPage(s,p){let limit=s.plan.limit,target=s.plan.target,left=limit=
 return `<section class="budget-header"><article class="panel budget-main"><div><span class="metric-label">Monthly expense budget</span><h2>${limit===null?'Not set':esc(money(limit))}</h2><p>${left===null?'Set a monthly spending limit.':`${money(left)} remaining`}</p></div>${actionBtn('Edit plan','budget','',true)}</article><article class="panel budget-main"><div><span class="metric-label">Monthly savings target</span><h2>${target===null?'Not set':esc(money(target))}</h2><p>${remainingGoal===null?'Set how much you want to save.':`${money(remainingGoal)} still to save`}</p></div><div class="center-actions">${actionBtn('Edit plan','budget')}${actionBtn('Withdraw savings','new','data-type="withdraw"')}</div></article></section>
 <section class="overview-grid"><article class="panel budget-panel">${panelHead('Monthly expense progress',`${p.name} ${p.year}`)}<div class="goal-card"><div class="budget-top"><h3>Spent</h3><strong>${esc(money(s.monthly.expense))}</strong></div>${progressBar(s.monthly.expense,limit)}<p>${limit===null?'Budget not set':`${money(limit)} limit · ${money(left)} remaining`}</p></div><div class="goal-card"><div class="budget-top"><h3>Net savings added</h3><strong>${esc(money(s.netSaved))}</strong></div>${progressBar(s.netSaved,target,'savings')}<p>${target===null?'Savings goal not set':`${money(target)} goal · ${money(remainingGoal)} left`}</p></div></article><article class="panel">${panelHead('Income breakdown','Salary and extra income')}<div class="stat-split">${s.incomeCats.map(c=>`<div class="stat-line"><span>${esc(c.name)}</span><strong>${esc(money(c.amount))}</strong></div>`).join('')}</div></article></section>
 <section class="panel">${panelHead('Expense category plans','Optional limits for each spending category.')}<div class="table-scroll"><table class="category-table"><thead><tr><th>Category</th><th>Expenses</th><th>Budget</th><th>Remaining</th><th>Progress</th><th>Action</th></tr></thead><tbody>${s.expenseCats.map(c=>`<tr><td><div class="expense-name">${catIcon(c.name)}<strong>${esc(c.name)}</strong></div></td><td>${esc(money(c.spent))}</td><td>${c.limit===null?'Not set':esc(money(c.limit))}</td><td class="${c.limit!==null&&c.spent>c.limit?'negative':''}">${c.limit===null?'—':esc(money(c.limit-c.spent))}</td><td>${progressBar(c.spent,c.limit)}</td><td>${textBtn(c.limit===null?'Set limit':'Edit limit','categoryBudget',`data-category="${esc(c.name)}"`)}</td></tr>`).join('')}</tbody></table></div></section>`}
-function settingsPage(){const p=data.profiles[profile];return `<div class="settings-grid"><section class="panel settings-panel">${panelHead('Wallet settings','Set your own name and starting balances.')}<form id="settingsForm" class="form"><label>Wallet name<input name="name" required maxlength="45" value="${esc(p.name)}"></label><label>Opening available money (NPR)<input name="cash" type="number" min="0" step="0.01" max="1000000000" value="${p.cash/100}" required><span class="label-hint">Cash and bank balance before your first tracked transaction.</span></label><label>Opening savings (NPR)<input name="savings" type="number" min="0" step="0.01" max="1000000000" value="${p.savings/100}" required><span class="label-hint">Savings already held before you started tracking.</span></label><button class="button primary" type="submit">Save wallet settings</button></form></section><section class="panel settings-panel">${panelHead('Data backup','Keep your records when moving browser or device.')}<p>Every entry is stored in this browser. Hosting on GitHub Pages does not upload expenses to your repository. This standalone version has no accounts or server sync.</p><div class="backup-actions">${actionBtn('Download complete backup (JSON)','backup')}${actionBtn('Import backup (JSON)','import')}${actionBtn('Download selected month (CSV)','csvAll')}</div><div class="help">A backup contains both wallets, including all transactions and budgets. Keep it private. Import replaces the current browser's data after confirmation.</div><p style="margin-top:16px">Nepali calendar data covers 2083 and 2084 BS. Month lengths follow <a class="help-link" href="https://nepalicalendar.synexissoftech.com/nepali-calendar-2083/" target="_blank" rel="noopener noreferrer">2083 calendar</a> and <a class="help-link" href="https://www.usemiti.com/month-dates/2084" target="_blank" rel="noopener noreferrer">2084 calendar</a>.</p></section></div><div class="panel settings-panel" style="margin-top:18px">${panelHead('How balances work','Savings are transfers, not expenses.')}<p><strong>Available money</strong> = opening cash + income − expenses − savings deposits + savings withdrawals.</p><p><strong>Total savings</strong> = opening savings + deposits − withdrawals.</p><p><strong>Total funds</strong> = available money + savings. Balances include every transaction through the selected month. Selecting an earlier month shows the historical balance.</p></div>`}
-function render(){const p=BY_MONTH[month],s=summaryOf(data,profile,month),name=data.profiles[profile].name;document.querySelector('#app').classList.toggle('partner',profile==='partner');$('breadcrumbProfile').textContent=name;$('breadcrumbTab').textContent=NAV.find(n=>n[0]===tab)[2];$('headerAvatar').className='top-avatar avatar '+profile;$('headerAvatar').textContent=name[0].toUpperCase();$('walletList').innerHTML=PROFILES.map(k=>`<button type="button" data-action="profile" data-profile="${k}" class="profile-btn ${k===profile?'selected':''}" aria-pressed="${k===profile}"><span class="avatar ${k}">${esc(data.profiles[k].name[0].toUpperCase())}</span><span><strong>${esc(data.profiles[k].name)}</strong><small>${k==='me'?'Personal finances':'Separate personal finances'}</small></span>${k===profile?'<span class="selected-dot"></span>':''}</button>`).join('');$('navigation').innerHTML=NAV.map(([id,glyph,label])=>`<button class="nav-btn ${tab===id?'active':''}" data-action="nav" data-tab="${id}" ${tab===id?'aria-current="page"':''}><span class="nav-glyph" aria-hidden="true">${glyph}</span><span>${esc(label)}</span></button>`).join('');$('sidebar').classList.toggle('open',menuOpen);$('navOverlay').hidden=!menuOpen;$('storageStatus').textContent=storageError?'Storage unavailable':'Local browser storage';$('storageBanner').hidden=!storageError;$('storageBanner').textContent=storageError;
-const titles={overview:`${name} overview`,transactions:'Transactions',daily:'Daily spending',budgets:'Budget & savings',statements:'Financial statements',settings:'Settings & backup'},desc={overview:'Track salary, other income, spending and savings.',transactions:'Record, search, edit or remove transactions.',daily:'Income and expenses for each day of the Nepali month.',budgets:'Plan spending limits and savings targets.',statements:'Export a complete monthly or annual statement.',settings:'Manage each wallet and back up your local records.'};
+function settingsPage(){const p=data.profiles[profile];return cloudControls()+`<div class="settings-grid"><section class="panel settings-panel">${panelHead('Wallet settings','Set your own name and starting balances.')}<form id="settingsForm" class="form"><label>Wallet name<input name="name" required maxlength="45" value="${esc(p.name)}"></label><label>Opening available money (NPR)<input name="cash" type="number" min="0" step="0.01" max="1000000000" value="${p.cash/100}" required><span class="label-hint">Cash and bank balance before your first tracked transaction.</span></label><label>Opening savings (NPR)<input name="savings" type="number" min="0" step="0.01" max="1000000000" value="${p.savings/100}" required><span class="label-hint">Savings already held before you started tracking.</span></label><button class="button primary" type="submit">Save wallet settings</button></form></section><section class="panel settings-panel">${panelHead('Data backup','Keep your records when moving browser or device.')}<p>Your confirmed records are stored in your private online account. Keep a JSON backup as an extra safeguard. Your financial data is not committed to your GitHub repository.</p><div class="backup-actions">${actionBtn('Download complete backup (JSON)','backup')}${actionBtn('Import backup (JSON)','import')}${actionBtn('Download selected month (CSV)','csvAll')}</div><div class="help">A backup contains both wallets, including all transactions and budgets. Keep it private. Import replaces your online records after confirmation.</div><p style="margin-top:16px">Nepali calendar data covers 2083 and 2084 BS. Month lengths follow <a class="help-link" href="https://nepalicalendar.synexissoftech.com/nepali-calendar-2083/" target="_blank" rel="noopener noreferrer">2083 calendar</a> and <a class="help-link" href="https://www.usemiti.com/month-dates/2084" target="_blank" rel="noopener noreferrer">2084 calendar</a>.</p></section></div><div class="panel settings-panel" style="margin-top:18px">${panelHead('How balances work','Savings are transfers, not expenses.')}<p><strong>Available money</strong> = opening cash + income − expenses − savings deposits + savings withdrawals.</p><p><strong>Total savings</strong> = opening savings + deposits − withdrawals.</p><p><strong>Total funds</strong> = available money + savings. Balances include every transaction through the selected month. Selecting an earlier month shows the historical balance.</p></div>`}
+function render(){const p=BY_MONTH[month],s=summaryOf(data,profile,month),name=data.profiles[profile].name;document.querySelector('#app').classList.toggle('partner',profile==='partner');$('breadcrumbProfile').textContent=name;$('breadcrumbTab').textContent=NAV.find(n=>n[0]===tab)[2];$('headerAvatar').className='top-avatar avatar '+profile;$('headerAvatar').textContent=name[0].toUpperCase();$('walletList').innerHTML=PROFILES.map(k=>`<button type="button" data-action="profile" data-profile="${k}" class="profile-btn ${k===profile?'selected':''}" aria-pressed="${k===profile}"><span class="avatar ${k}">${esc(data.profiles[k].name[0].toUpperCase())}</span><span><strong>${esc(data.profiles[k].name)}</strong><small>${k==='me'?'Personal finances':'Separate personal finances'}</small></span>${k===profile?'<span class="selected-dot"></span>':''}</button>`).join('');$('navigation').innerHTML=NAV.map(([id,glyph,label])=>`<button class="nav-btn ${tab===id?'active':''}" data-action="nav" data-tab="${id}" ${tab===id?'aria-current="page"':''}><span class="nav-glyph" aria-hidden="true">${glyph}</span><span>${esc(label)}</span></button>`).join('');$('sidebar').classList.toggle('open',menuOpen);$('navOverlay').hidden=!menuOpen;rememberView();storageUI();
+const titles={overview:`${name} overview`,transactions:'Transactions',daily:'Daily spending',budgets:'Budget & savings',statements:'Financial statements',settings:'Settings & backup'},desc={overview:'Track salary, other income, spending and savings.',transactions:'Record, search, edit or remove transactions.',daily:'Income and expenses for each day of the Nepali month.',budgets:'Plan spending limits and savings targets.',statements:'Export a complete monthly or annual statement.',settings:'Manage each wallet, sync your account, and export backups.'};
 $('pageHeading').innerHTML=`<div><div class="period-caption">${esc(p.nepali)} · ${p.name} ${p.year} BS</div><h1>${esc(titles[tab])}</h1><p>${esc(desc[tab])}</p></div><div class="heading-actions">${selectWrap('month',monthOptions(month),'id="monthSelect" aria-label="Select Nepali month"')}${tab==='statements'||tab==='settings'?'':actionBtn('+ Income','new','data-type="income"')+actionBtn('+ Expense','new','data-type="expense"',true)+actionBtn('Save money','new','data-type="save"')}</div>`;
 $('view').innerHTML=tab==='overview'?dashboard(s,p):tab==='transactions'?transactionsPage(s,p):tab==='daily'?dailyPage(s,p):tab==='budgets'?budgetPage(s,p):tab==='statements'?reportPage():settingsPage();document.body.classList.toggle('statement-print',tab==='statements');}
 function dayOptions(key,selected){const p=BY_MONTH[key];return Array.from({length:p.days},(_,i)=>`<option value="${i+1}" ${i+1===Number(selected)?'selected':''}>${i+1} ${p.name} (${dateAD(key,i+1)})</option>`).join('')}
@@ -133,13 +162,13 @@ function confirmRemove(record){showModal(modalHeading('Delete transaction?')+`<d
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function csvExport(full=false){const s=summaryOf(data,profile,month),rows=full?s.rows:visibleRows(s),safe=v=>'"'+String(v).replace(/^[=+\-@]/,"'$&").replaceAll('"','""')+'"';const lines=[['BS date','AD date','Type','Description','Category','Amount (NPR)','Cash movement (NPR)','Payment','Need / want','Note'],...rows.map(e=>[e.month+'-'+String(e.day).padStart(2,'0'),dateAD(e.month,e.day),TYPE_SHORT[e.type],e.description,e.category,(e.amount/100).toFixed(2),((e.type==='income'||e.type==='withdraw'?1:-1)*e.amount/100).toFixed(2),e.payment,e.priority,e.note])];download(`duospend-${profile}-${month}.csv`,'\uFEFF'+lines.map(r=>r.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('CSV exported.');}
 let backupToImport=null;
-function handleAction(action,b){switch(action){case'profile':if(PROFILES.includes(b.dataset.profile)){profile=b.dataset.profile;tab='overview';filters={search:'',type:'all',day:'all'};menuOpen=false;render();}break;case'nav':if(NAV.some(n=>n[0]===b.dataset.tab)){tab=b.dataset.tab;filters={search:'',type:'all',day:'all'};menuOpen=false;render();}break;case'new':openEntry({type:Object.hasOwn(TYPES,b.dataset.type)?b.dataset.type:'expense',day:b.dataset.day?Number(b.dataset.day):null});break;case'day':tab='transactions';filters={search:'',type:'all',day:String(b.dataset.day)};render();break;case'edit':{const e=data.transactions.find(e=>e.id===b.dataset.id&&e.profile===profile);if(e)openEntry({record:e});break;}case'remove':{const e=data.transactions.find(e=>e.id===b.dataset.id&&e.profile===profile);if(e)confirmRemove(e);break;}case'deleteConfirm':{const next=deepCopy(data);next.transactions=next.transactions.filter(e=>!(e.id===b.dataset.id&&e.profile===profile));$('modal').close();persist(next,'Transaction deleted.');break;}case'close':$('modal').close();break;case'budget':openBudget();break;case'categoryBudget':if(EXPENSE_CATS.includes(b.dataset.category))openBudget(b.dataset.category);break;case'csv':csvExport(false);break;case'csvAll':csvExport(true);break;case'statementPDF':downloadStatementPdf();break;case'statementPrint':printStatement();break;case'statementCSV':statementCsv();break;case'backup':download('duospend-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');toast('Backup downloaded. Keep it private.');break;case'import':$('backupFile').click();break;case'importConfirm':if(backupToImport){$('modal').close();persist(backupToImport,'Backup imported.');backupToImport=null;}break;}}
+function handleAction(action,b){if(interceptCloudAction(action))return;switch(action){case'profile':if(PROFILES.includes(b.dataset.profile)){profile=b.dataset.profile;tab='overview';filters={search:'',type:'all',day:'all'};menuOpen=false;render();}break;case'nav':if(NAV.some(n=>n[0]===b.dataset.tab)){tab=b.dataset.tab;filters={search:'',type:'all',day:'all'};menuOpen=false;render();}break;case'new':openEntry({type:Object.hasOwn(TYPES,b.dataset.type)?b.dataset.type:'expense',day:b.dataset.day?Number(b.dataset.day):null});break;case'day':tab='transactions';filters={search:'',type:'all',day:String(b.dataset.day)};render();break;case'edit':{const e=data.transactions.find(e=>e.id===b.dataset.id&&e.profile===profile);if(e)openEntry({record:e});break;}case'remove':{const e=data.transactions.find(e=>e.id===b.dataset.id&&e.profile===profile);if(e)confirmRemove(e);break;}case'deleteConfirm':{const next=deepCopy(data);next.transactions=next.transactions.filter(e=>!(e.id===b.dataset.id&&e.profile===profile));$('modal').close();persist(next,'Transaction deleted.');break;}case'close':$('modal').close();break;case'budget':openBudget();break;case'categoryBudget':if(EXPENSE_CATS.includes(b.dataset.category))openBudget(b.dataset.category);break;case'csv':csvExport(false);break;case'csvAll':csvExport(true);break;case'statementPDF':downloadStatementPdf();break;case'statementPrint':printStatement();break;case'statementCSV':statementCsv();break;case'backup':download('duospend-backup-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(data,null,2),'application/json');toast('Backup downloaded. Keep it private.');break;case'import':$('backupFile').click();break;case'importConfirm':if(backupToImport){$('modal').close();persist(backupToImport,'Backup imported.');backupToImport=null;}break;}}
 function init(){document.addEventListener('click',event=>{const b=event.target.closest('[data-action]');if(b){handleAction(b.dataset.action,b);}});$('openMenu').addEventListener('click',()=>{menuOpen=true;render()});$('navOverlay').addEventListener('click',()=>{menuOpen=false;render()});$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').close()});
  document.addEventListener('change',e=>{const t=e.target;if(t.id==='monthSelect'){month=t.value;filters.day='all';render();}else if(t.id==='reportScope'){reportScope=t.value==='year'?'year':'month';render();}else if(t.id==='filterType'){filters.type=t.value;render()}else if(t.id==='filterDay'){filters.day=t.value;render()}else if(t.id==='entryType'){const prev=$('entryCategory').value;$('entryCategory').innerHTML=options(CATEGORIES[t.value],CATEGORIES[t.value].includes(prev)?prev:CATEGORIES[t.value][0]);$('priorityLabel').hidden=t.value!=='expense';}else if(t.id==='entryMonth'){$('entryDay').innerHTML=dayOptions(t.value,Math.min(+($('entryDay').value||1),BY_MONTH[t.value].days));}});
  document.addEventListener('input',e=>{if(e.target.id==='searchInput'){filters.search=e.target.value;const s=summaryOf(data,profile,month),rows=visibleRows(s);$('transactionTable').innerHTML=buildTable(rows);const t=totals(rows);$('transactionStats').textContent=`${rows.length} entries · Income ${money(t.income)} · Expenses ${money(t.expense)}`;}});
- document.addEventListener('submit',e=>{const f=e.target;if(!['entryForm','budgetForm','settingsForm'].includes(f.id))return;e.preventDefault();const fd=new FormData(f);try{if(f.id==='entryForm'){const type=String(fd.get('type')),key=String(fd.get('month')),day=Number(fd.get('day')),category=String(fd.get('category')),description=String(fd.get('description')).trim();if(!Object.hasOwn(TYPES,type)||!BY_MONTH[key]||!Number.isInteger(day)||day<1||day>BY_MONTH[key].days||!CATEGORIES[type].includes(category)||!description)throw Error('Check the transaction type, date, category and description.');const payment=String(fd.get('payment')),priority=type==='expense'?String(fd.get('priority')):'Not specified';if(!PAYMENTS.includes(payment)||!PRIORITIES.includes(priority))throw Error('Check payment method.');const next=deepCopy(data),previous=next.transactions.find(v=>v.id===f.dataset.id&&v.profile===profile);const row={id:previous?.id||makeId(),profile,type,month:key,day,category,description:description.slice(0,150),amount:parseAmount(String(fd.get('amount')),{positive:true}),payment,priority,note:String(fd.get('note')).trim().slice(0,400),created:previous?.created||Date.now()};if(previous)next.transactions=next.transactions.map(e=>e.id===previous.id?row:e);else next.transactions.push(row);month=key;filters={search:'',type:'all',day:'all'};$('modal').close();persist(next,previous?'Transaction updated.':'Transaction saved.');}else if(f.id==='budgetForm'){const next=deepCopy(data),plan=deepCopy(currentPlan()),category=f.dataset.category;if(category){const amount=parseAmount(String(fd.get('categoryLimit')),{optional:true});if(amount===null)delete plan.categories[category];else plan.categories[category]=amount;}else{plan.limit=parseAmount(String(fd.get('limit')),{optional:true});plan.target=parseAmount(String(fd.get('target')),{optional:true});}next.budgets[profile][month]=plan;$('modal').close();persist(next,'Plan saved.');}else{const name=String(fd.get('name')).trim();if(!name)throw Error('Enter a wallet name.');const next=deepCopy(data);next.profiles[profile]={name:name.slice(0,45),cash:parseAmount(String(fd.get('cash'))),savings:parseAmount(String(fd.get('savings')))};persist(next,'Wallet settings saved.');}}catch(err){const el=$('formError');if(el&&$('modal').open){el.textContent=err.message;el.hidden=false}else toast(err.message,true)}});
- $('backupFile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>20*1024*1024)throw Error('Backup is too large.');backupToImport=validateData(JSON.parse(await file.text()));showModal(modalHeading('Replace local records?')+`<div class="form"><p>The backup contains ${backupToImport.transactions.length} transactions for both wallets. Import will replace the current data in this browser. Download a backup of your current records first if you need them.</p><div class="modal-actions"><button type="button" class="button secondary" data-action="close">Cancel</button><button type="button" class="button destructive" data-action="importConfirm">Import and replace</button></div></div>`)}catch(err){toast(err.message||'Invalid backup.',true)}});
- window.addEventListener('storage',e=>{if(e.key===STORAGE&&e.newValue){try{data=validateData(JSON.parse(e.newValue));render();toast('Records updated from another tab.')}catch{toast('Could not read the updated local records.',true)}}});render();}
+ document.addEventListener('submit',e=>{const f=e.target;if(!['entryForm','budgetForm','settingsForm'].includes(f.id))return;e.preventDefault();if(!cloudUser||cloudBusy||pendingChange){toast('Wait for the online save or resolve the unsaved changes first.',true);return;}const fd=new FormData(f);try{if(f.id==='entryForm'){const type=String(fd.get('type')),key=String(fd.get('month')),day=Number(fd.get('day')),category=String(fd.get('category')),description=String(fd.get('description')).trim();if(!Object.hasOwn(TYPES,type)||!BY_MONTH[key]||!Number.isInteger(day)||day<1||day>BY_MONTH[key].days||!CATEGORIES[type].includes(category)||!description)throw Error('Check the transaction type, date, category and description.');const payment=String(fd.get('payment')),priority=type==='expense'?String(fd.get('priority')):'Not specified';if(!PAYMENTS.includes(payment)||!PRIORITIES.includes(priority))throw Error('Check payment method.');const next=deepCopy(data),previous=next.transactions.find(v=>v.id===f.dataset.id&&v.profile===profile);const row={id:previous?.id||makeId(),profile,type,month:key,day,category,description:description.slice(0,150),amount:parseAmount(String(fd.get('amount')),{positive:true}),payment,priority,note:String(fd.get('note')).trim().slice(0,400),created:previous?.created||Date.now()};if(previous)next.transactions=next.transactions.map(e=>e.id===previous.id?row:e);else next.transactions.push(row);month=key;filters={search:'',type:'all',day:'all'};$('modal').close();persist(next,previous?'Transaction updated.':'Transaction saved.');}else if(f.id==='budgetForm'){const next=deepCopy(data),plan=deepCopy(currentPlan()),category=f.dataset.category;if(category){const amount=parseAmount(String(fd.get('categoryLimit')),{optional:true});if(amount===null)delete plan.categories[category];else plan.categories[category]=amount;}else{plan.limit=parseAmount(String(fd.get('limit')),{optional:true});plan.target=parseAmount(String(fd.get('target')),{optional:true});}next.budgets[profile][month]=plan;$('modal').close();persist(next,'Plan saved.');}else{const name=String(fd.get('name')).trim();if(!name)throw Error('Enter a wallet name.');const next=deepCopy(data);next.profiles[profile]={name:name.slice(0,45),cash:parseAmount(String(fd.get('cash'))),savings:parseAmount(String(fd.get('savings')))};persist(next,'Wallet settings saved.');}}catch(err){const el=$('formError');if(el&&$('modal').open){el.textContent=err.message;el.hidden=false}else toast(err.message,true)}});
+ $('backupFile').addEventListener('change',async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{if(file.size>20*1024*1024)throw Error('Backup is too large.');backupToImport=validateData(JSON.parse(await file.text()));showModal(modalHeading('Replace online records?')+`<div class="form"><p>The backup contains ${backupToImport.transactions.length} transactions for both wallets. Import will replace the current online records for this account. Download a backup of your current online records first if you need them.</p><div class="modal-actions"><button type="button" class="button secondary" data-action="close">Cancel</button><button type="button" class="button destructive" data-action="importConfirm">Import and replace</button></div></div>`)}catch(err){toast(err.message||'Invalid backup.',true)}});
+ initCloud();}
 // Statements use the same records and integer-paisa calculations as the dashboard.
 let reportScope='month',statementBusy=false;
 function signedCash(e){return (e.type==='income'||e.type==='withdraw'?1:-1)*e.amount;}
@@ -161,7 +190,7 @@ return `<section class="panel statement-controls"><div><h2>Statement options</h2
 <div class="statement-grid"><section class="statement-block"><h3>Income and expenses</h3>${statementLines([['Opening available money',st.openingCash],['Total income',st.total.income],['Total expenses',st.total.expense],['Income minus expenses',st.net],['Net cash movement',st.netCash]])}</section><section class="statement-block"><h3>Savings and balances</h3>${statementLines([['Opening savings',st.openingSavings],['Deposited into savings',st.total.save],['Withdrawn from savings',st.total.withdraw],['Net savings added',st.netSaved],['Closing savings',st.closingSavings]])}</section></div>
 ${st.plan&&(st.plan.limit!==null||st.plan.target!==null)?`<div class="statement-grid statement-budget"><section class="statement-block"><h3>Expense budget</h3><div class="stat-line"><span>Planned expenses</span><strong>${st.plan.limit===null?'Not set':esc(money(st.plan.limit))}</strong></div><div class="stat-line"><span>Budget remaining</span><strong class="${st.plan.limit!==null&&st.plan.limit<st.total.expense?'negative':''}">${st.plan.limit===null?'—':esc(money(st.plan.limit-st.total.expense))}</strong></div></section><section class="statement-block"><h3>Savings goal</h3><div class="stat-line"><span>Planned savings</span><strong>${st.plan.target===null?'Not set':esc(money(st.plan.target))}</strong></div><div class="stat-line"><span>Still to save</span><strong>${st.plan.target===null?'—':esc(money(Math.max(0,st.plan.target-st.netSaved)))}</strong></div></section></div>`:''}
 <div class="statement-grid"><section class="statement-block"><h3>Income sources</h3>${income.length?statementLines(income.map(c=>[c.name,c.amount])):'<p class="muted no-records">No income recorded.</p>'}</section><section class="statement-block"><h3>Expense categories</h3>${expenses.length?statementLines(expenses.map(c=>[c.name,c.amount])):'<p class="muted no-records">No expenses recorded.</p>'}</section></div>
-<section class="statement-history"><div class="panel-head"><div><h3>Transaction statement</h3><p>${st.rows.length} transactions · chronological order</p></div></div>${st.rows.length?`<div class="table-scroll"><table class="statement-table"><thead><tr><th>Date</th><th>Description / category</th><th>Type</th><th>Payment</th><th class="amount-column">Cash movement</th><th class="amount-column">Available money</th></tr></thead><tbody><tr class="statement-opening"><td colspan="4">Opening available money</td><td class="amount-column">—</td><td class="amount-column">${esc(money(st.openingCash))}</td></tr>${st.rows.map(e=>`<tr><td><strong>${e.day} ${BY_MONTH[e.month].name} ${BY_MONTH[e.month].year}</strong><small>${esc(dateAD(e.month,e.day))}</small></td><td><strong>${esc(e.description)}</strong><small>${esc(e.category)}${e.note?' · '+esc(e.note):''}</small></td><td>${typeChip(e.type)}</td><td>${esc(e.payment)}</td><td class="amount-column">${signedAmount(e)}</td><td class="amount-column ${e.runningCash<0?'negative':''}">${esc(money(e.runningCash))}</td></tr>`).join('')}<tr class="statement-closing"><td colspan="4">Closing available money</td><td class="amount-column">${esc(money(st.netCash))}</td><td class="amount-column">${esc(money(st.closingCash))}</td></tr></tbody></table></div>`:'<p class="no-records muted">No transactions have been recorded for this period.</p>'}</section><footer class="statement-foot">Personal financial record generated from your local wallet entries. This is not a bank-issued statement.</footer></section>`;}
+<section class="statement-history"><div class="panel-head"><div><h3>Transaction statement</h3><p>${st.rows.length} transactions · chronological order</p></div></div>${st.rows.length?`<div class="table-scroll"><table class="statement-table"><thead><tr><th>Date</th><th>Description / category</th><th>Type</th><th>Payment</th><th class="amount-column">Cash movement</th><th class="amount-column">Available money</th></tr></thead><tbody><tr class="statement-opening"><td colspan="4">Opening available money</td><td class="amount-column">—</td><td class="amount-column">${esc(money(st.openingCash))}</td></tr>${st.rows.map(e=>`<tr><td><strong>${e.day} ${BY_MONTH[e.month].name} ${BY_MONTH[e.month].year}</strong><small>${esc(dateAD(e.month,e.day))}</small></td><td><strong>${esc(e.description)}</strong><small>${esc(e.category)}${e.note?' · '+esc(e.note):''}</small></td><td>${typeChip(e.type)}</td><td>${esc(e.payment)}</td><td class="amount-column">${signedAmount(e)}</td><td class="amount-column ${e.runningCash<0?'negative':''}">${esc(money(e.runningCash))}</td></tr>`).join('')}<tr class="statement-closing"><td colspan="4">Closing available money</td><td class="amount-column">${esc(money(st.netCash))}</td><td class="amount-column">${esc(money(st.closingCash))}</td></tr></tbody></table></div>`:'<p class="no-records muted">No transactions have been recorded for this period.</p>'}</section><footer class="statement-foot">Personal financial record generated from your wallet entries. This is not a bank-issued statement.</footer></section>`;}
 function statementFilename(st,ext){const wallet=st.wallet.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||st.owner;return `duospend-${wallet}-${st.scope==='year'?st.first.slice(0,4):st.first}-statement.${ext}`;}
 function statementCsv(){const st=statementOf(data,profile,month,reportScope);const safe=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replaceAll('"','""')+'"',rs=v=>(v/100).toFixed(2);const rows=[['BS date','AD date','Type','Description','Category','Amount (NPR)','Cash movement (NPR)','Available money (NPR)','Savings balance (NPR)','Payment','Note'],['','','Opening balance','','','','',rs(st.openingCash),rs(st.openingSavings),'',''],...st.rows.map(e=>[e.month+'-'+String(e.day).padStart(2,'0'),dateAD(e.month,e.day),TYPE_SHORT[e.type],e.description,e.category,rs(e.amount),rs(signedCash(e)),rs(e.runningCash),rs(e.runningSavings),e.payment,e.note]),['','','Closing balance','','','',rs(st.netCash),rs(st.closingCash),rs(st.closingSavings),'','']];download(statementFilename(st,'csv'),'\uFEFF'+rows.map(r=>r.map(safe).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('Statement CSV downloaded.');}
 function printStatement(){const st=statementOf(data,profile,month,reportScope);const old=document.title;document.title=statementFilename(st,'pdf').replace(/\.pdf$/,'');try{window.print()}finally{document.title=old}}
@@ -224,6 +253,203 @@ async function makeStatementPdf(st){
  return imagePdf(images);
 }
 async function downloadStatementPdf(){if(statementBusy)return;statementBusy=true;const button=$('pdfButton');if(button){button.disabled=true;button.textContent='Preparing PDF...';}const st=statementOf(data,profile,month,reportScope);try{if(st.rows.length>5000)throw Error('This report contains more than 5,000 transactions. Use Print / Save PDF or a monthly report.');const pdf=await makeStatementPdf(st);const url=URL.createObjectURL(pdf),a=document.createElement('a');a.href=url;a.download=statementFilename(st,'pdf');document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('PDF statement downloaded.');}catch(e){console.error(e);toast(e.message||'Could not generate PDF. Use Print / Save PDF.',true);}finally{statementBusy=false;const b=$('pdfButton');if(b){b.disabled=false;b.textContent='Download PDF';}}}
+
+// Replace these two placeholders with the public values from your Supabase project.
+// NEVER put a secret key, service_role key, database password, or account password here.
+const CLOUD_CONFIG = {
+  url: 'YOUR_SUPABASE_URL',
+  key: 'YOUR_SUPABASE_PUBLISHABLE_KEY'
+};
+const TABLE='duospend_accounts';
+let client=null, cloudUser=null, cloudRev=0, cloudUpdatedAt=null, cloudBusy=false, pendingChange=null,
+    pendingStored=false, cloudProblem='', authEpoch=0, lastSync=0, syncTimer=null;
+const authURL=()=>{try{return new URL(CLOUD_CONFIG.url)}catch{return null}};
+function configured(){const u=authURL();return Boolean(u&&u.protocol==='https:'&&/^[a-z0-9-]+\.supabase\.co$/i.test(u.hostname)&&u.pathname==='/'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^sb_publishable_[A-Za-z0-9_-]+$/.test(CLOUD_CONFIG.key));}
+function problemMessage(e){return String(e?.message||e||'An unknown error occurred.').slice(0,250);}
+function accountKey(kind){return 'duospend.cloud.'+kind+'.'+authURL()?.hostname+'.'+(cloudUser?.id||'guest');}
+function readLocal(key){try{return localStorage.getItem(key)}catch{return null}}
+function writeLocal(key,val){try{localStorage.setItem(key,val);return localStorage.getItem(key)===val}catch{return false}}
+function removeLocal(key){try{localStorage.removeItem(key)}catch{}}
+function rememberView(){if(cloudUser)writeLocal(accountKey('view'),JSON.stringify({profile,month,tab}));}
+function restoreView(){try{const v=JSON.parse(readLocal(accountKey('view'))||'null');if(v){if(PROFILES.includes(v.profile))profile=v.profile;if(BY_MONTH[v.month])month=v.month;if(NAV.some(x=>x[0]===v.tab))tab=v.tab;}}catch{}}
+function legacyData(){try{const raw=readLocal(STORAGE);if(raw){const old=validateData(JSON.parse(raw));if(!sameValue(old,createEmpty()))return old;}}catch{}return null;}
+function sameValue(a,b){if(a===b)return true;if(a===null||b===null||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;const ka=Object.keys(a).sort(),kb=Object.keys(b).sort();return ka.length===kb.length&&ka.every((k,i)=>k===kb[i]&&sameValue(a[k],b[k]));}
+function recordObject(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)}
+class SaveConflict extends Error{}
+function mergeValue(base,local,remote,path='records'){
+ if(sameValue(local,base))return remote;
+ if(sameValue(remote,base)||sameValue(local,remote))return local;
+ if(recordObject(base)&&recordObject(local)&&recordObject(remote)){
+  const out=Object.create(null);for(const k of new Set([...Object.keys(base),...Object.keys(local),...Object.keys(remote)])){
+   const v=mergeValue(base[k],local[k],remote[k],path+'.'+k);if(v!==undefined)out[k]=v;
+  }return out;
+ }
+ throw new SaveConflict('The same item was changed on another device. Your changes have not overwritten the online copy. Download your unsaved backup, then load the online version.');
+}
+function mergeRecords(base,local,remote){
+ const convert=x=>({...x,transactions:Object.assign(Object.create(null),Object.fromEntries(x.transactions.map(t=>[t.id,t])))});
+ // A transaction is an atomic record. Simultaneous edits to the same transaction are conflicts.
+ const b=convert(base),l=convert(local),r=convert(remote);
+ const tx=Object.create(null);for(const id of new Set([...Object.keys(b.transactions),...Object.keys(l.transactions),...Object.keys(r.transactions)])){
+  const old=b.transactions[id],mine=l.transactions[id],theirs=r.transactions[id];
+  if(sameValue(mine,old)){if(theirs!==undefined)tx[id]=theirs;}
+  else if(sameValue(theirs,old)||sameValue(mine,theirs)){if(mine!==undefined)tx[id]=mine;}
+  else throw new SaveConflict('A transaction changed on another device. Your unsaved copy is preserved. Download it before loading the online version.');
+ }
+ const merged=mergeValue({version:b.version,profiles:b.profiles,budgets:b.budgets},{version:l.version,profiles:l.profiles,budgets:l.budgets},{version:r.version,profiles:r.profiles,budgets:r.budgets});
+ return validateData({...merged,transactions:Object.values(tx).sort((a,b)=>a.created-b.created||a.id.localeCompare(b.id))});
+}
+function savePending(){if(!cloudUser||!pendingChange){pendingStored=false;return;}pendingStored=writeLocal(accountKey('pending'),JSON.stringify(pendingChange));}
+function clearPending(){if(cloudUser)removeLocal(accountKey('pending'));pendingChange=null;pendingStored=false;}
+function restorePending(){pendingChange=null;pendingStored=false;try{const p=JSON.parse(readLocal(accountKey('pending'))||'null');if(p){pendingChange={base:validateData(p.base),next:validateData(p.next)};pendingStored=true;}}catch{cloudProblem='An unsaved browser copy could not be read. Export your records before making further changes.';}}
+function statusText(){
+ if(!cloudUser)return 'Not signed in';
+ if(pendingChange)return cloudBusy?'Saving online…':'Unsaved changes';
+ if(cloudBusy)return 'Connecting to database…';
+ if(cloudProblem)return 'Sync unavailable';
+ return 'Saved online';
+}
+function storageUI(){
+ const status=$('storageStatus'),banner=$('storageBanner'),who=$('cloudAccount');
+ if(!status||!banner)return;
+ status.textContent=statusText();status.dataset.state=pendingChange||cloudProblem?'warning':cloudBusy?'busy':'ok';
+ if(who)who.textContent=cloudUser?.email||'';
+ const note=pendingChange
+  ? (cloudBusy?'Saving changes to your online account. Please wait.':(cloudProblem||'Your changes have not been saved online yet. Retry when connected.')+(pendingStored?' An unsaved copy is stored on this device.':' Browser backup is unavailable; download a backup before closing.'))
+  :cloudProblem;
+ banner.hidden=!note;
+ banner.innerHTML=note?'<div>'+esc(note)+'</div>'+(!cloudBusy&&pendingChange?'<div class="cloud-banner-actions">'+actionBtn('Retry save','cloudRetry')+actionBtn('Download unsaved backup','backup')+actionBtn('Load online version','cloudDiscard')+'</div>':!cloudBusy&&cloudProblem?'<div class="cloud-banner-actions">'+actionBtn('Retry connection','cloudSync')+'</div>':''):'';
+}
+function cloudControls(){
+ const old=legacyData(),stamp=cloudUpdatedAt?new Date(cloudUpdatedAt).toLocaleString():'Not yet';
+ return '<section class="panel settings-panel cloud-settings">'+panelHead('Online account','Both wallets are saved to your private account.')+
+ '<div class="cloud-account-line"><strong>'+esc(cloudUser?.email||'')+'</strong><span class="cloud-pill">'+esc(statusText())+'</span></div>'+
+ '<p>Last confirmed online save: <strong>'+esc(stamp)+'</strong></p><p>'+data.transactions.length+' transactions across both wallets.</p>'+
+ '<div class="backup-actions">'+actionBtn('Sync now','cloudSync')+actionBtn('Sign out','cloudSignout')+'</div>'+
+ (old?'<div class="legacy-notice"><strong>Previous local records found</strong><p>The old website saved data on this browser. Download that copy and import it into your online account if needed.</p>'+actionBtn('Download previous records','legacyBackup')+'</div>':'')+'</section>';
+}
+function authGate(title,detail,mode='login'){
+ $('app').hidden=true;$('authGate').hidden=false;$('authTitle').textContent=title;$('authDetail').textContent=detail;
+ $('authForm').hidden=mode!=='login';$('authRetry').hidden=mode!=='retry';$('authSetup').hidden=mode!=='setup';
+ $('authError').hidden=true;$('authError').textContent='';
+}
+function authError(message){$('authError').textContent=message;$('authError').hidden=false;}
+function lockAuth(v){for(const el of $('authForm').elements)el.disabled=v;}
+async function ensureSDK(){
+ if(globalThis.supabase?.createClient)return;
+ await new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';tag.crossOrigin='anonymous';let settled=false;const finish=(err)=>{if(settled)return;settled=true;clearTimeout(timer);err?reject(err):resolve()};const timer=setTimeout(()=>finish(Error('Could not load the sign-in library. Check your internet connection.')),16000);tag.onload=()=>finish();tag.onerror=()=>{tag.remove();finish(Error('Could not load the sign-in library. Check your internet connection.'))};document.head.appendChild(tag);});
+ if(!globalThis.supabase?.createClient)throw Error('Sign-in library could not load.');
+}
+async function fetchAccount(uid){
+ const a=await client.from(TABLE).select('records,revision,updated_at').eq('user_id',uid).maybeSingle();
+ if(a.error)throw a.error;
+ if(!a.data)return null;
+ return {records:validateData(a.data.records),revision:Number(a.data.revision),updated_at:a.data.updated_at};
+}
+async function ensureAccount(uid){
+ let row=await fetchAccount(uid);if(row)return row;
+ const ins=await client.from(TABLE).insert({user_id:uid,records:createEmpty(),revision:0}).select('records,revision,updated_at').single();
+ if(ins.error){row=await fetchAccount(uid);if(row)return row;throw ins.error;}
+ return {records:validateData(ins.data.records),revision:Number(ins.data.revision),updated_at:ins.data.updated_at};
+}
+function applyRemote(row){data=row.records;cloudRev=row.revision;cloudUpdatedAt=row.updated_at;lastSync=Date.now();}
+async function enterAccount(user){
+ const epoch=++authEpoch;cloudUser=user;cloudBusy=true;cloudProblem='';pendingChange=null;
+ authGate('Loading your wallets','Retrieving your records from the online database…','loading');
+ try{
+  const row=await ensureAccount(user.id);if(epoch!==authEpoch)return;
+  applyRemote(row);profile='me';month=todayBS().key;tab='overview';restoreView();restorePending();
+  if(pendingChange)data=pendingChange.next;
+  cloudBusy=false;$('authGate').hidden=true;$('app').hidden=false;render();
+  if(pendingChange)await flushPending('Recovered and saved unsaved changes.');
+ }catch(e){if(epoch!==authEpoch)return;cloudUser=null;cloudBusy=false;authGate('Cannot load records','Your online records have not been changed. Check your database setup and internet connection.','retry');authError(problemMessage(e));}
+}
+function leaveAccount(message='Sign in to open your saved wallets.'){
+ ++authEpoch;cloudUser=null;cloudBusy=false;pendingChange=null;pendingStored=false;cloudProblem='';cloudRev=0;cloudUpdatedAt=null;data=createEmpty();backupToImport=null;
+ if($('modal').open)$('modal').close();$('view').replaceChildren();$('walletList').replaceChildren();$('pageHeading').replaceChildren();$('authForm').reset();
+ authGate('Welcome back',message,'login');lockAuth(false);
+}
+async function startCloud(){
+ if(!configured()){authGate('Connect your database','This cloud version needs the public Supabase project URL and publishable key before it can save online.','setup');return;}
+ authGate('Connecting','Checking your sign-in…','loading');
+ try{
+  await ensureSDK();if(!client){
+   client=supabase.createClient(CLOUD_CONFIG.url,CLOUD_CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+   client.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')setTimeout(()=>leaveAccount(),0);});
+  }
+  const session=await client.auth.getSession();if(session.error)throw session.error;
+  if(session.data.session){const result=await client.auth.getUser();if(result.error||!result.data.user){await client.auth.signOut({scope:'local'});leaveAccount('Your session expired. Sign in again.');return;}await enterAccount(result.data.user);}
+  else leaveAccount();
+ }catch(e){authGate('Unable to connect','Your data stays in the online database. Retry when connected.','retry');authError(problemMessage(e));}
+}
+async function loginForm(e){e.preventDefault();if(!client)return;const fd=new FormData(e.currentTarget),email=String(fd.get('email')).trim(),password=String(fd.get('password'));lockAuth(true);$('authError').hidden=true;try{
+ const {data:result,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;if(!result.user)throw Error('No account found.');
+ $('authForm').reset();await enterAccount(result.user);
+ }catch(e){authGate('Welcome back','Sign in to your DuoSpend account.','login');authError(problemMessage(e));}finally{lockAuth(false);}}
+async function signOutCloud(){
+ if(cloudBusy){toast('Please wait for the current online operation.',true);return;}
+ if(pendingChange){toast('Retry or download your unsaved changes and load the online version before signing out.',true);return;}
+ cloudBusy=true;storageUI();try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;leaveAccount('You have signed out.');}catch(e){cloudBusy=false;cloudProblem='Sign out failed: '+problemMessage(e);storageUI();}
+}
+async function persist(next,message){
+ if(!cloudUser||cloudBusy||pendingChange){toast('Wait until the current change is saved online.',true);return;}
+ try{pendingChange={base:deepCopy(data),next:validateData(next)};}catch(e){toast(problemMessage(e),true);return;}
+ data=pendingChange.next;savePending();render();await flushPending(message);
+}
+async function flushPending(message='Changes saved online.'){
+ if(!cloudUser||cloudBusy||!pendingChange)return;
+ const uid=cloudUser.id,epoch=authEpoch;cloudBusy=true;cloudProblem='';storageUI();
+ try{
+  for(let attempt=0;attempt<4;attempt++){
+   const row=await ensureAccount(uid);if(epoch!==authEpoch)return;
+   const candidate=mergeRecords(pendingChange.base,pendingChange.next,row.records);
+   let saved=row;
+   if(!sameValue(candidate,row.records)){
+    const result=await client.from(TABLE).update({records:candidate,revision:row.revision+1}).eq('user_id',uid).eq('revision',row.revision).select('records,revision,updated_at').maybeSingle();
+    if(epoch!==authEpoch)return;if(result.error)throw result.error;if(!result.data)continue;
+    saved={records:validateData(result.data.records),revision:Number(result.data.revision),updated_at:result.data.updated_at};
+   }
+   applyRemote(saved);clearPending();cloudProblem='';cloudBusy=false;render();toast(message+' Saved online.');return;
+  }
+  throw new Error('Another device is editing the account. Retry the save.');
+ }catch(e){if(epoch!==authEpoch)return;cloudBusy=false;cloudProblem='Not saved online: '+problemMessage(e);savePending();render();toast('Not saved online. Retry the save or download a backup.',true);}
+}
+async function syncCloud(quiet=false){
+ if(!cloudUser||cloudBusy)return;if(pendingChange){if(!quiet)await flushPending();return;}
+ // Do not replace a form that the user is currently filling.
+ if(quiet&&($('modal').open||tab==='settings'||document.activeElement?.matches('input,textarea,select')))return;
+ const uid=cloudUser.id,epoch=authEpoch;cloudBusy=true;storageUI();
+ try{const row=await ensureAccount(uid);if(epoch!==authEpoch)return;const changed=row.revision!==cloudRev||!sameValue(row.records,data);applyRemote(row);cloudProblem='';cloudBusy=false;if(changed||!quiet)render();else storageUI();if(!quiet)toast('Online records are up to date.');}
+ catch(e){if(epoch!==authEpoch)return;cloudBusy=false;cloudProblem='Unable to sync online: '+problemMessage(e);storageUI();if(!quiet)toast(cloudProblem,true);}
+}
+async function discardPending(){
+ if(!pendingChange||cloudBusy)return;
+ showModal(modalHeading('Load online records?')+'<div class="form"><p>This will discard the unsaved changes on this device after retrieving the online copy. Download your unsaved backup first if you want to keep them.</p><div class="modal-actions"><button type="button" class="button secondary" data-action="backup">Download unsaved backup</button><button type="button" class="button secondary" data-action="close">Cancel</button><button type="button" class="button destructive" data-action="cloudDiscardConfirm">Load online records</button></div></div>');
+}
+async function confirmDiscard(){
+ if(!pendingChange||cloudBusy||!cloudUser)return;const uid=cloudUser.id,epoch=authEpoch;cloudBusy=true;storageUI();
+ try{const row=await ensureAccount(uid);if(epoch!==authEpoch)return;applyRemote(row);clearPending();cloudProblem='';cloudBusy=false;$('modal').close();render();toast('Online records loaded.');}
+ catch(e){if(epoch!==authEpoch)return;cloudBusy=false;cloudProblem='Could not retrieve online records. Unsaved changes kept: '+problemMessage(e);storageUI();toast(cloudProblem,true);}
+}
+const MUTATION_ACTIONS=new Set(['new','edit','remove','deleteConfirm','budget','categoryBudget','import','importConfirm']);
+function interceptCloudAction(action){
+ if(action==='cloudSync'){syncCloud();return true;}
+ if(action==='cloudRetry'){flushPending();return true;}
+ if(action==='cloudSignout'){signOutCloud();return true;}
+ if(action==='cloudDiscard'){discardPending();return true;}
+ if(action==='cloudDiscardConfirm'){confirmDiscard();return true;}
+ if(action==='legacyBackup'){const old=legacyData();if(old){download('duospend-old-local-backup.json',JSON.stringify(old,null,2),'application/json');toast('Previous records downloaded. Keep them private.');}else toast('No old browser records found.',true);return true;}
+ if(MUTATION_ACTIONS.has(action)&&(!cloudUser||cloudBusy||pendingChange)){toast('Wait for the online save or resolve the unsaved changes first.',true);return true;}
+ return false;
+}
+function initCloud(){
+ $('authForm').addEventListener('submit',loginForm);$('authRetry').addEventListener('click',startCloud);
+ window.addEventListener('focus',()=>{if(Date.now()-lastSync>2000)syncCloud(true)});
+ window.addEventListener('online',()=>{if(pendingChange)flushPending();else syncCloud(true)});
+ window.addEventListener('beforeunload',e=>{if(pendingChange){e.preventDefault();e.returnValue='';}});
+ syncTimer=setInterval(()=>syncCloud(true),30000);
+ startCloud();
+}
 
 if(typeof document!=='undefined')init();
 </script>
